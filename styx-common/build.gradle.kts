@@ -6,19 +6,30 @@ plugins {
 }
 
 group = "moe.styx"
-version = "0.6.6"
+version = "0.7.0"
 
 kotlin {
     applyDefaultHierarchyTemplate()
     jvmToolchain(17)
     jvm { withSourcesJar() }
-    androidTarget { publishLibraryVariants("release") }
+    android {
+        namespace = "moe.styx.common"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        optimization {
+            consumerKeepRules.apply {
+                publish = true
+                file("consumer-rules.pro")
+            }
+        }
+        withHostTest {}
+    }
     iosX64()
     iosArm64()
     iosSimulatorArm64()
 
     sourceSets {
-        val commonMain by getting {
+        getByName("commonMain") {
             dependencies {
                 api(libs.ktor.client.core)
                 api(libs.kotlin.serialization.json)
@@ -33,37 +44,29 @@ kotlin {
                 implementation(libs.string.similarity)
             }
         }
-        val commonTest by getting {
+        getByName("commonTest") {
             dependencies {
                 implementation(kotlin("test"))
             }
         }
-        val androidMain by getting {
+        getByName("androidMain") {
             dependencies {
                 implementation(libs.ktor.client.okhttp)
-                api(libs.ktor.zstd)
+                implementation(libs.okhttp.zstd)
             }
         }
-        val iosMain by getting {
+        getByName("iosMain") {
             dependencies {
                 implementation(libs.ktor.client.darwin)
             }
         }
-        val jvmMain by getting {
+        getByName("jvmMain") {
             dependencies {
                 implementation(libs.ktor.client.okhttp)
                 implementation(libs.jvm.mordant)
-                api(libs.ktor.zstd)
+                implementation(libs.okhttp.zstd)
             }
         }
-    }
-}
-
-android {
-    namespace = "moe.styx.common"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
-    defaultConfig {
-        minSdk = libs.versions.android.minSdk.get().toInt()
     }
 }
 

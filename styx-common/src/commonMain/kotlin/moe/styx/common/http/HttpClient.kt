@@ -21,6 +21,7 @@ private var initializedHttpClient: HttpClient? = null
 val httpClient: HttpClient
     get() = initializedHttpClient ?: getHttpClient()
 
+/** See [getNativeClient] for platform-specific Zstd behavior. */
 fun getHttpClient(userAgent: String? = null, enableZstd: Boolean = false): HttpClient {
     initializedHttpClient = getNativeClient(enableZstd) {
         if (!userAgent.isNullOrBlank())
@@ -83,4 +84,9 @@ suspend fun downloadFileStream(url: String, outputPath: Path, progressCallback: 
     return result.getOrNull() ?: DownloadResult.FailedUnknown
 }
 
+/**
+ * When Zstd is enabled on Android or JVM, OkHttp negotiates and decodes Zstd and gzip.
+ * Explicit `Accept-Encoding` headers, including those added by Ktor's ContentEncoding plugin,
+ * bypass that transparent decoding. The flag has no effect on iOS.
+ */
 expect fun getNativeClient(enableZstd: Boolean = false, block: HttpClientConfig<*>.() -> Unit = {}): HttpClient

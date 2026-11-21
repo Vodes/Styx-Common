@@ -9,3 +9,5 @@ captures
 .cxx
 local.properties
 xcuserdata
+/context
+AGENTS.md
