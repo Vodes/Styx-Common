@@ -138,6 +138,9 @@ data class BaseConfig(
     @TomlComment("Directory containing all the mpv bundles. Will prefer 'MPV_DIR' env variable if any.")
     private val mpvDir: String = "/mpv",
 
+    @TomlComment("Root directory containing anime/media files. Will prefer 'MEDIA_DIR' env variable if any.")
+    private val mediaDir: String = "/var/Anime",
+
     @TomlComment("User-Agent used for all outgoing http requests. Will prefer 'USER_AGENT' env variable if any.")
     private val httpUserAgent: String = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
 
@@ -151,6 +154,7 @@ data class BaseConfig(
     fun buildDir() = getEnvString("BUILD_DIR", buildDir)
     fun androidBuildDir() = getEnvString("ANDROID_BUILD_DIR", androidBuildDir)
     fun mpvDir() = getEnvString("MPV_DIR", mpvDir)
+    fun mediaDir() = getEnvString("MEDIA_DIR", mediaDir)
     fun httpUserAgent() = getEnvString("USER_AGENT", httpUserAgent)
     fun tmdbToken() = getEnvString("TMDB_TOKEN", tmdbToken)
 }
