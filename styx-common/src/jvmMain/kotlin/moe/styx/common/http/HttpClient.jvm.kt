@@ -6,13 +6,18 @@ import io.ktor.client.plugins.compression.*
 import okhttp3.CompressionInterceptor
 import okhttp3.Gzip
 import okhttp3.zstd.Zstd
+import java.util.concurrent.TimeUnit
 
 actual fun getNativeClient(enableZstd: Boolean, block: HttpClientConfig<*>.() -> Unit): HttpClient = HttpClient(OkHttp) {
-    if (enableZstd) {
-        engine {
-            config { addInterceptor(CompressionInterceptor(Zstd, Gzip)) }
+    engine {
+        config {
+            pingInterval(20, TimeUnit.SECONDS)
+            if (enableZstd) {
+                addInterceptor(CompressionInterceptor(Zstd, Gzip))
+            }
         }
-    } else {
+    }
+    if (!enableZstd) {
         install(ContentEncoding) {
             gzip(1.0F)
             deflate(0.5F)

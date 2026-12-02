@@ -5,6 +5,7 @@ import io.ktor.client.call.*
 import io.ktor.client.plugins.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.client.plugins.cookies.*
+import io.ktor.client.plugins.websocket.*
 import io.ktor.client.request.*
 import io.ktor.client.utils.*
 import io.ktor.http.*
@@ -15,6 +16,7 @@ import moe.styx.common.util.Log
 import moe.styx.common.util.SYSTEMFILES
 import okio.Path
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.seconds
 
 private var initializedHttpClient: HttpClient? = null
 
@@ -33,6 +35,9 @@ fun getHttpClient(userAgent: String? = null, enableZstd: Boolean = false): HttpC
             json
         }
         install(HttpCookies)
+        install(WebSockets) {
+            pingInterval = 20.seconds
+        }
         install(HttpRequestRetry) {
             maxRetries = 2
             delayMillis(true) { 500 }
