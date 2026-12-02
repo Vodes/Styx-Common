@@ -10,10 +10,8 @@ fun launchThreaded(run: suspend CoroutineScope.() -> Unit): Job {
 }
 
 @OptIn(DelicateCoroutinesApi::class)
-fun launchGlobal(run: suspend CoroutineScope.() -> Unit): Job {
-    return GlobalScope.launch {
-        run()
-    }
+fun launchGlobal(run: suspend CoroutineScope.() -> Unit): Job = GlobalScope.launch {
+    run()
 }
 
 suspend fun awaitAll(vararg jobs: Job) {

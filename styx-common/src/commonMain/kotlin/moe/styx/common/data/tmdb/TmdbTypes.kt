@@ -27,12 +27,10 @@ data class TmdbImage(
     val voteCount: Int
 ) {
     fun getURL() = "https://image.tmdb.org/t/p/original$filePath"
-    fun getPreviewURL(): String {
-        return if (aspectRatio < 1)
-            "https://media.themoviedb.org/t/p/w300_and_h450_bestv2$filePath"
-        else
-            "https://media.themoviedb.org/t/p/w500_and_h282_face$filePath"
-    }
+    fun getPreviewURL(): String = if (aspectRatio < 1)
+        "https://media.themoviedb.org/t/p/w300_and_h450_bestv2$filePath"
+    else
+        "https://media.themoviedb.org/t/p/w500_and_h282_face$filePath"
 }
 
 @Serializable
@@ -70,12 +68,10 @@ data class TmdbEpisode(
 ) {
     fun getThumbnail() = "https://www.themoviedb.org/t/p/original$stillPath"
 
-    fun filteredName(): String {
-        return if (uselessEPTitleRegex.matchEntire(name) != null) {
-            ""
-        } else
-            name
-    }
+    fun filteredName(): String = if (uselessEPTitleRegex.matchEntire(name) != null) {
+        ""
+    } else
+        name
 }
 
 @Serializable
@@ -93,7 +89,6 @@ data class TmdbSeason(
     val overview: String,
     val episodes: List<TmdbEpisode>
 )
-
 
 @Serializable
 data class TmdbEpisodeOrder(val description: String, val groups: List<TmdbEpisodeGroup>)

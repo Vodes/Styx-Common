@@ -19,7 +19,6 @@ interface IMapping {
     var offset: Double
 }
 
-
 @Serializable
 data class BasicMapping(
     override var matchFrom: Double = -1.0,
@@ -38,7 +37,6 @@ data class TMDBMapping(
     var orderID: String? = null,
     override var offset: Double = 0.0
 ) : IMapping
-
 
 @Serializable
 data class MappingCollection(

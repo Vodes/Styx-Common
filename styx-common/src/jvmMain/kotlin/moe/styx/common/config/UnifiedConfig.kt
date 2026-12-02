@@ -142,7 +142,8 @@ data class BaseConfig(
     private val mediaDir: String = "/var/Anime",
 
     @TomlComment("User-Agent used for all outgoing http requests. Will prefer 'USER_AGENT' env variable if any.")
-    private val httpUserAgent: String = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+    private val httpUserAgent: String =
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
 
     @TomlComment("themoviedb.org API Token. Will prefer 'TMDB_TOKEN' env variable if any.")
     private val tmdbToken: String = ""

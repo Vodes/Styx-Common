@@ -5,10 +5,22 @@ import kotlinx.serialization.Transient
 
 @Serializable
 data class Media(
-    val GUID: String, val name: String, val nameJP: String?, val nameEN: String?, val synopsisEN: String?,
-    val synopsisDE: String?, val thumbID: String?, val bannerID: String? = null, val categoryID: String? = null,
-    val prequel: String? = null, val sequel: String? = null, val genres: String? = null, val tags: String? = null,
-    val metadataMap: String? = null, val isSeries: Int = 1, val added: Long = 0
+    val GUID: String,
+    val name: String,
+    val nameJP: String?,
+    val nameEN: String?,
+    val synopsisEN: String?,
+    val synopsisDE: String?,
+    val thumbID: String?,
+    val bannerID: String? = null,
+    val categoryID: String? = null,
+    val prequel: String? = null,
+    val sequel: String? = null,
+    val genres: String? = null,
+    val tags: String? = null,
+    val metadataMap: String? = null,
+    val isSeries: Int = 1,
+    val added: Long = 0
 )
 
 @Serializable
@@ -16,22 +28,40 @@ data class Category(val GUID: String, val sort: Int, val isSeries: Int, val isVi
 
 @Serializable
 data class Image(
-    val GUID: String, val hasWEBP: Int? = 0, val hasPNG: Int? = 0,
-    val hasJPG: Int? = 0, val externalURL: String? = null, val type: Int = 0
+    val GUID: String,
+    val hasWEBP: Int? = 0,
+    val hasPNG: Int? = 0,
+    val hasJPG: Int? = 0,
+    val externalURL: String? = null,
+    val type: Int = 0
 )
 
 @Serializable
 data class MediaEntry(
-    val GUID: String, val mediaID: String, val timestamp: Long, val entryNumber: String,
-    val nameEN: String?, val nameDE: String?, val synopsisEN: String?, val synopsisDE: String?,
-    val thumbID: String?, val filePath: String, val fileSize: Long, val originalName: String?,
+    val GUID: String,
+    val mediaID: String,
+    val timestamp: Long,
+    val entryNumber: String,
+    val nameEN: String?,
+    val nameDE: String?,
+    val synopsisEN: String?,
+    val synopsisDE: String?,
+    val thumbID: String?,
+    val filePath: String,
+    val fileSize: Long,
+    val originalName: String?,
     @Transient val originalParentFolder: String? = null
 )
 
 @Serializable
 data class MediaInfo(
-    val entryID: String, var videoCodec: String, var videoBitdepth: Int, var videoRes: String,
-    var hasEnglishDub: Int, var hasGermanDub: Int, var hasGermanSub: Int
+    val entryID: String,
+    var videoCodec: String,
+    var videoBitdepth: Int,
+    var videoRes: String,
+    var hasEnglishDub: Int,
+    var hasGermanDub: Int,
+    var hasGermanSub: Int
 )
 
 /**
@@ -65,5 +95,11 @@ data class MediaSchedule(
 )
 
 enum class ScheduleWeekday {
-    MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY
+    MONDAY,
+    TUESDAY,
+    WEDNESDAY,
+    THURSDAY,
+    FRIDAY,
+    SATURDAY,
+    SUNDAY
 }

@@ -7,9 +7,7 @@ import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
 import kotlin.time.Instant
 
-fun currentUnixSeconds(): Long {
-    return Clock.System.now().epochSeconds
-}
+fun currentUnixSeconds(): Long = Clock.System.now().epochSeconds
 
 fun Long.toDateString(): String {
     val instant = Instant.fromEpochSeconds(this)
@@ -17,12 +15,8 @@ fun Long.toDateString(): String {
     return "${datetime.year}-${datetime.month.number.padString()}-${datetime.day.padString()} "
 }
 
-fun LocalDateTime.formattedStr(): String {
-    return "${this.year}-${month.number.padString()}-${day.padString()} " +
-            "${this.hour.padString()}:${this.minute.padString()}:${this.second.padString()}"
-}
+fun LocalDateTime.formattedStr(): String = "${this.year}-${month.number.padString()}-${day.padString()} " +
+    "${this.hour.padString()}:${this.minute.padString()}:${this.second.padString()}"
 
-fun LocalDateTime.formattedStrFile(): String {
-    return "${this.year}-${month.number.padString()}-${day.padString()} " +
-            "${this.hour.padString()}-${this.minute.padString()}-${this.second.padString()}"
-}
+fun LocalDateTime.formattedStrFile(): String = "${this.year}-${month.number.padString()}-${day.padString()} " +
+    "${this.hour.padString()}-${this.minute.padString()}-${this.second.padString()}"

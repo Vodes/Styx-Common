@@ -5,8 +5,14 @@ import moe.styx.common.extension.currentUnixSeconds
 
 @Serializable
 data class User(
-    val GUID: String, var name: String, var discordID: String, val added: Long, var lastLogin: Long,
-    var permissions: Int, var anilistData: AnilistData? = null, var malData: MyAnimeListData? = null
+    val GUID: String,
+    var name: String,
+    var discordID: String,
+    val added: Long,
+    var lastLogin: Long,
+    var permissions: Int,
+    var anilistData: AnilistData? = null,
+    var malData: MyAnimeListData? = null
 )
 
 @Serializable
@@ -24,8 +30,16 @@ data class MyAnimeListData(
 
 @Serializable
 data class DeviceInfo(
-    val type: String, val name: String?, val model: String?, val cpu: String?, val gpu: String?,
-    val os: String, val osVersion: String?, var jvm: String?, var jvmVersion: String?, val appSecret: String
+    val type: String,
+    val name: String?,
+    val model: String?,
+    val cpu: String?,
+    val gpu: String?,
+    val os: String,
+    val osVersion: String?,
+    var jvm: String?,
+    var jvmVersion: String?,
+    val appSecret: String
 )
 
 @Serializable
@@ -33,14 +47,21 @@ data class UnregisteredDevice(val GUID: String, val deviceInfo: DeviceInfo, val 
 
 @Serializable
 data class Device(
-    var GUID: String, var userID: String, var name: String, var deviceInfo: DeviceInfo,
-    var lastUsed: Long, var accessToken: String, var watchToken: String, var refreshToken: String, var tokenExpiry: Long,
-    var added: Long, var isDevDevice: Int
+    var GUID: String,
+    var userID: String,
+    var name: String,
+    var deviceInfo: DeviceInfo,
+    var lastUsed: Long,
+    var accessToken: String,
+    var watchToken: String,
+    var refreshToken: String,
+    var tokenExpiry: Long,
+    var added: Long,
+    var isDevDevice: Int
 )
 
-fun UnregisteredDevice.toDevice(userID: String, name: String): Device {
-    return Device(GUID, userID, name, deviceInfo, -1, "", "", "", -1, currentUnixSeconds(), 0)
-}
+fun UnregisteredDevice.toDevice(userID: String, name: String): Device =
+    Device(GUID, userID, name, deviceInfo, -1, "", "", "", -1, currentUnixSeconds(), 0)
 
 @Serializable
 data class MediaPreferences(

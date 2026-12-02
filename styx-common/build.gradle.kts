@@ -2,7 +2,17 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.androidLibrary)
     alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.ktlint)
     `maven-publish`
+}
+
+ktlint {
+    version.set(libs.versions.ktlint.get())
+    filter {
+        exclude { element ->
+            element.file.invariantSeparatorsPath.contains("/build/generated/")
+        }
+    }
 }
 
 group = "moe.styx"
@@ -74,10 +84,11 @@ publishing {
     repositories {
         maven {
             name = "Styx"
-            url = if (version.toString().contains("-SNAPSHOT", true))
+            url = if (version.toString().contains("-SNAPSHOT", true)) {
                 uri("https://repo.styx.moe/snapshots")
-            else
+            } else {
                 uri("https://repo.styx.moe/releases")
+            }
             credentials {
                 username = System.getenv("STYX_REPO_TOKEN")
                 password = System.getenv("STYX_REPO_SECRET")

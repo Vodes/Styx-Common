@@ -31,8 +31,6 @@ enum class TokenMatchMethod {
     REGEX
 }
 
-
-@Serializable
 /**
  * Defines any processing options you might do before importing a file.
  * Most if not all of these options are done through an external muxtools script.
@@ -61,6 +59,7 @@ enum class TokenMatchMethod {
  *                              Comma-separated list of ISO-639 language codes.
  * @param removeUnnecessary     Remove all audio and subtitle tracks that are not specified in audio-/subLanguages.
  * */
+@Serializable
 data class ProcessingOptions(
     val keepVideoOfPrevious: Boolean = false,
     val keepAudioOfPrevious: Boolean = false,
@@ -83,7 +82,6 @@ data class ProcessingOptions(
     val normalizeTrackNames: Boolean = false,
     val restyleLanguages: String = "en,de",
 )
-
 
 @Serializable
 data class TokenGroup(

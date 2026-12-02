@@ -99,7 +99,7 @@ inline fun <reified T : IMapping> MappingCollection.sanitizeMappings(type: Stack
     val castedFallbackMapping = runCatching {
         fallbackMapping?.let { it as T }
     }.onFailure {
-        Log.e(null, it) { "Failed to cast fallback mapping \"${fallbackMapping.toString()}\" to requested data type." }
+        Log.e(null, it) { "Failed to cast fallback mapping \"$fallbackMapping\" to requested data type." }
     }.getOrNull()
 
     val castedRangeMappings = runCatching { rangeMappings.sortedBy { it.matchFrom }.map { it as T } }.onFailure {

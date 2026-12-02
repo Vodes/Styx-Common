@@ -4,9 +4,7 @@ import moe.styx.common.isWindows
 
 val uselessEPTitleRegex = "^(?:Folge|Episode) \\d+\$".toRegex(RegexOption.IGNORE_CASE)
 
-infix fun String?.eqI(other: String?): Boolean {
-    return this.equals(other, true)
-}
+infix fun String?.eqI(other: String?): Boolean = this.equals(other, true)
 
 fun String.capitalize(): String = lowercase().replaceFirstChar { it.uppercaseChar() }
 
@@ -37,9 +35,11 @@ fun String.containsAny(vararg values: String, ignoreCase: Boolean = true): Boole
     return false
 }
 
-fun String.equalsAny(strings: List<String>, trim: Boolean = true, ignoreCase: Boolean = true): Boolean {
-    return equalsAny(*strings.toTypedArray(), trim = trim, ignoreCase = ignoreCase)
-}
+fun String.equalsAny(strings: List<String>, trim: Boolean = true, ignoreCase: Boolean = true): Boolean = equalsAny(
+    *strings.toTypedArray(),
+    trim = trim,
+    ignoreCase = ignoreCase
+)
 
 /**
  * Removes characters from a string that might be invalid for a file on your system.
@@ -50,10 +50,8 @@ fun String.equalsAny(strings: List<String>, trim: Boolean = true, ignoreCase: Bo
  *
  * to `Frieren - Beyond Journey’s End - S01E21`
  */
-fun String.toFileSystemCompliantName(): String {
-    return if (isWindows) {
-        this.replace(":", " -").replaceAll("", "<", ">", "\"", "/", "\\", "|", "?", "*")
-    } else {
-        this.replace(":", " -").replace("/", "")
-    }
+fun String.toFileSystemCompliantName(): String = if (isWindows) {
+    this.replace(":", " -").replaceAll("", "<", ">", "\"", "/", "\\", "|", "?", "*")
+} else {
+    this.replace(":", " -").replace("/", "")
 }

@@ -10,8 +10,15 @@ data class APIState(val lastUpdatedTraffic: Long)
 
 @Serializable
 data class LoginResponse(
-    val name: String, val userID: String, val permissions: Int, val accessToken: String, val watchToken: String,
-    val tokenExpiry: Long, val refreshToken: String? = null, val anilistData: AnilistData? = null, val malData: MyAnimeListData? = null
+    val name: String,
+    val userID: String,
+    val permissions: Int,
+    val accessToken: String,
+    val watchToken: String,
+    val tokenExpiry: Long,
+    val refreshToken: String? = null,
+    val anilistData: AnilistData? = null,
+    val malData: MyAnimeListData? = null
 )
 
 @Serializable
@@ -27,12 +34,14 @@ data class CreationResponse(val GUID: String, val code: Int, val expiry: Long)
 @Serializable
 data class ApiResponse(var code: Int, var message: String?, var silent: Boolean = false)
 
-
 @Serializable
 data class Log(val userID: String, val deviceID: String, val type: LogType, val content: String?, val time: Long)
 
 enum class LogType {
-    LOGIN, LOGOUT, WATCH, OTHER
+    LOGIN,
+    LOGOUT,
+    WATCH,
+    OTHER
 }
 
 /**

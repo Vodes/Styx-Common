@@ -6,14 +6,12 @@ import com.github.ajalt.mordant.terminal.Terminal
 private object LogImpl : ALog() {
     private val terminal = Terminal()
 
-    private fun prefixColorFromPrefix(prefix: String): TextColors? {
-        return when (prefix) {
-            "D" -> TextColors.brightGreen
-            "E" -> TextColors.brightRed
-            "W" -> TextColors.brightYellow
-            "I" -> TextColors.gray
-            else -> null
-        }
+    private fun prefixColorFromPrefix(prefix: String): TextColors? = when (prefix) {
+        "D" -> TextColors.brightGreen
+        "E" -> TextColors.brightRed
+        "W" -> TextColors.brightYellow
+        "I" -> TextColors.gray
+        else -> null
     }
 
     override fun printMsg(message: String, prefix: String, source: String?, exception: Throwable?, printStack: Boolean) {
