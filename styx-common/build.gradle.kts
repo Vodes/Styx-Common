@@ -16,7 +16,7 @@ ktlint {
 }
 
 group = "moe.styx"
-version = "0.7.2"
+version = "0.7.3"
 
 kotlin {
     applyDefaultHierarchyTemplate()
@@ -44,6 +44,7 @@ kotlin {
                 api(libs.ktor.client.core)
                 api(libs.ktor.client.websockets)
                 api(libs.kotlin.serialization.json)
+                api(libs.kotlin.serialization.cbor)
                 api(libs.kotlinx.datetime)
                 api(libs.kotlinx.coroutines.core)
                 api(libs.okio)
